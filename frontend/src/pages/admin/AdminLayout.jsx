@@ -9,13 +9,13 @@ import LoadingState from '../../components/admin/LoadingState';
 const TITLES = {
   '/admin/dashboard': 'Dashboard Overview',
   '/admin/users': 'Manage Users',
-  '/admin/archived-records': 'Archived Records',
-  '/admin/patient-records': 'Patient Records',
-  '/admin/schedule': 'Clinic Schedule',
-  '/admin/analytics': 'General Analytics',
-  '/admin/ai-settings': 'Manage AI Settings',
-  '/admin/sync-data': 'Sync Data',
-  '/admin/audit-logs': 'Security Audit Logs',
+  '/admin/archived-records': 'Archived Registry Vault',
+  '/admin/patient-records': 'Patient Records Vault',
+  '/admin/schedule': 'Clinic Schedule & Roster',
+  '/admin/analytics': 'General Operations Analytics',
+  '/admin/ai-settings': 'Amethyst AI Core Settings',
+  '/admin/sync-data': 'Cloud Data Synchronization',
+  '/admin/audit-logs': 'Security Audit',
 };
 
 export default function AdminLayout() {

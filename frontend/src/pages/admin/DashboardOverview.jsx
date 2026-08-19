@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Users,
   UserRound,
@@ -9,16 +10,14 @@ import {
   ListOrdered,
   CheckCircle2,
   Archive,
-  Banknote,
+  Activity,
 } from 'lucide-react';
 import { getOverview } from '../../api/dashboard';
-import { useAuth } from '../../context/AuthContext';
 import DashboardCard from '../../components/admin/DashboardCard';
 import LoadingState from '../../components/admin/LoadingState';
 import ErrorState from '../../components/admin/ErrorState';
 
 export default function DashboardOverview() {
-  const { user } = useAuth();
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -45,31 +44,39 @@ export default function DashboardOverview() {
   if (!stats) return null;
 
   const cards = [
-    { label: 'Total Users', value: stats.totalUsers, icon: Users, accent: '#7c3aed' },
+    { label: 'Total Registered Users', value: stats.totalUsers, icon: Users, accent: '#7c3aed' },
     { label: 'Active Patients', value: stats.activePatients, icon: UserRound, accent: '#5b2a8f' },
     { label: 'Active Dentists', value: stats.activeDentists, icon: Stethoscope, accent: '#2563eb' },
     { label: 'Active Staff', value: stats.activeStaff, icon: Briefcase, accent: '#4c1d7a' },
-    { label: 'Pending Approvals', value: stats.pendingApprovals, icon: ClipboardCheck, accent: '#d97706' },
+    { label: 'Pending Account Approvals', value: stats.pendingApprovals, icon: ClipboardCheck, accent: '#d97706' },
     { label: "Today's Appointments", value: stats.todaysAppointments, icon: CalendarDays, accent: '#8b5cf6' },
-    { label: 'Patients in Queue', value: stats.patientsInQueue, icon: ListOrdered, accent: '#2563eb' },
-    { label: 'Completed Today', value: stats.completedAppointments, icon: CheckCircle2, accent: '#16a34a' },
+    { label: 'Patients Currently in Queue', value: stats.patientsInQueue, icon: ListOrdered, accent: '#2563eb' },
+    { label: 'Completed Appointments', value: stats.completedAppointments, icon: CheckCircle2, accent: '#16a34a' },
     { label: 'Archived Records', value: stats.archivedRecords, icon: Archive, accent: '#6b6478' },
     {
-      label: "Today's Revenue",
-      value: `₱${Number(stats.todayRevenue || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}`,
-      icon: Banknote,
-      accent: '#16a34a',
+      label: 'System Status',
+      value: String(stats.systemStatus || 'online').replace(/^\w/, (c) => c.toUpperCase()),
+      icon: Activity,
+      accent: stats.systemStatus === 'online' ? '#16a34a' : '#d97706',
     },
   ];
 
   return (
-    <div className="stack-gap">
+    <div className="stack-gap fade-in">
       <section className="welcome-card">
-        <h2>Welcome back, {user?.full_name || 'Administrator'}</h2>
+        <h2>Welcome Back, Administrator</h2>
         <p>
-          {stats.clinicName || 'DentaSync'} Amethyst command center is operational. Monitor clinic
-          activity, approvals, and infrastructure from this overview.
+          Your centralized command node is ready. All clinic arrays, user permissions, AI diagnostic
+          parameters, and schedule matrices are operating at optimal capacity.
         </p>
+        <div className="welcome-actions">
+          <Link to="/admin/users" className="btn btn-primary">
+            Audit Accounts
+          </Link>
+          <Link to="/admin/analytics" className="btn btn-secondary">
+            View General Analytics
+          </Link>
+        </div>
       </section>
 
       <div className="stats-grid">

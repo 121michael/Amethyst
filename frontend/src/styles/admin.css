@@ -423,7 +423,40 @@ textarea {
 .welcome-card p {
   margin: 0;
   opacity: 0.88;
-  max-width: 52ch;
+  max-width: 62ch;
+  line-height: 1.55;
+}
+
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.35rem;
+}
+
+.welcome-actions .btn-primary {
+  background: #fff;
+  color: var(--amethyst-700);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.welcome-actions .btn-primary:hover:not(:disabled) {
+  background: #f8f5ff;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+}
+
+.welcome-actions .btn-secondary {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.welcome-actions .btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.fade-in {
+  animation: fade-in 0.35s ease;
 }
 
 /* ── Buttons ── */
